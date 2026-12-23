@@ -1,4 +1,5 @@
 // Génère un site entièrement statique dans out/ : aucun serveur Node en production.
 export default {
-  output: 'export'
+  output: 'export',
+  agentRules: false
 }
