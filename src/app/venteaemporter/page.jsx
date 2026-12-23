@@ -1,4 +1,9 @@
-import PageBanner from '../components/PageBanner.jsx'
+import PageBanner from '../../components/PageBanner.jsx'
+
+export const metadata = {
+  title: 'Vente à emporter à Comines',
+  description: 'Terrines, conserves, soupes, confitures et biscuits de Christophe Bonvalet à emporter le samedi matin chez Mon panier des champs, à Comines.'
+}
 
 export default function VenteAEmporter () {
   return (

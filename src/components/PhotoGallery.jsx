@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 import { photos } from '../data/photos.js'
 import { imageUrl } from '../image.js'
@@ -53,13 +55,12 @@ function PhotoViewer ({ index, onMove, onClose }) {
   )
 }
 
-export default function PhotosVente () {
+export default function PhotoGallery () {
   const [current, setCurrent] = useState(null)
   const move = (step) => setCurrent(index => (index + step + photos.length) % photos.length)
 
   return (
-    <div className="content wide">
-      <h1>Vente à emporter</h1>
+    <>
       <ul className="gallery">
         {photos.map((photo, index) => (
           <li key={photo.file}>
@@ -73,6 +74,6 @@ export default function PhotosVente () {
       {current !== null && (
         <PhotoViewer index={current} onMove={move} onClose={() => setCurrent(null)} />
       )}
-    </div>
+    </>
   )
 }

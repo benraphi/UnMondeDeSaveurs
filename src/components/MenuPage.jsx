@@ -1,4 +1,4 @@
-import PageBanner from '../components/PageBanner.jsx'
+import PageBanner from './PageBanner.jsx'
 
 // "Coq au vin : 17€ par personne." -> { name: "Coq au vin", price: "17€ par personne" }
 function splitPrice (text) {

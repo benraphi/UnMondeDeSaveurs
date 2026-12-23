@@ -1,4 +1,9 @@
-import { contact } from '../data/contact.js'
+import { contact } from '../../data/contact.js'
+
+export const metadata = {
+  title: 'Contact',
+  description: 'Contacter Christophe Bonvalet, traiteur à Quesnoy-sur-Deûle dans le Nord : téléphone, email et adresse.'
+}
 
 export default function Contact () {
   return (

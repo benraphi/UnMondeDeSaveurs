@@ -1,5 +1,8 @@
+'use client'
+
 import { useState } from 'react'
-import { NavLink } from 'react-router'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 const entries = [
   { label: 'Accueil', to: '/' },
@@ -25,6 +28,7 @@ const entries = [
 ]
 
 export default function SiteHeader () {
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [expanded, setExpanded] = useState(null)
 
@@ -33,9 +37,19 @@ export default function SiteHeader () {
     setExpanded(null)
   }
 
-  const link = ({ label, to }) => (
-    <NavLink to={to} end onClick={closeAll}>{label}</NavLink>
-  )
+  const link = ({ label, to }) => {
+    const active = pathname === to
+    return (
+      <Link
+        href={to}
+        className={active ? 'active' : undefined}
+        aria-current={active ? 'page' : undefined}
+        onClick={closeAll}
+      >
+        {label}
+      </Link>
+    )
+  }
 
   return (
     <header className="site-header">
