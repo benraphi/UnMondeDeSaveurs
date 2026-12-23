@@ -1,21 +1,21 @@
-# unmondedesaveurs
+# Un monde de saveurs
 
-> A Vue.js project
+Site vitrine de Christophe Bonvalet, traiteur. React + Vite.
 
-## Build Setup
-
-``` bash
-# install dependencies
-npm install
-
-# serve with hot reload at localhost:8080
-npm run dev
-
-# build for production with minification
-npm run build
-
-# build for production and view the bundle analyzer report
-npm run build --report
+```bash
+npm ci          # installe les versions exactes de package-lock.json
+npm run dev     # site en local sur http://localhost:8080
+npm run build   # version de production dans dist/
 ```
 
-For a detailed explanation on how things work, check out the [guide](http://vuejs-templates.github.io/webpack/) and [docs for vue-loader](http://vuejs.github.io/vue-loader).
+Node 22.22 ou plus récent est nécessaire.
+
+## Où modifier quoi
+
+- Menus et prix : `src/data/menus.js`
+- Offre de la semaine : `src/pages/VenteAEmporter.jsx`
+- Photos de la galerie : `src/data/photos.js` et `public/static/img/images_vente/`
+- Adresse, téléphone, email : `src/data/contact.js`
+- Couleurs et mise en page : `src/style.css`
+
+Les anciennes pages retirées du site sont dans `archive/`.
