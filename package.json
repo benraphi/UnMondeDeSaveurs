@@ -6,8 +6,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev -p 8080",
-    "build": "next build"
+    "thumbnails": "node scripts/thumbnails.js",
+    "dev": "npm run thumbnails && next dev -p 8080",
+    "build": "npm run thumbnails && next build"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -16,5 +17,8 @@
   },
   "engines": {
     "node": ">=20.9.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

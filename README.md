@@ -14,7 +14,7 @@ Node 20.9 ou plus récent est nécessaire.
 
 - Menus et prix : `src/data/menus.js`
 - Offre de la semaine : `src/app/venteaemporter/page.jsx`
-- Photos de la galerie : `src/data/photos.js` et `public/static/img/images_vente/`
+- Photos de la galerie : `src/data/photos.js` et `public/static/img/images_vente/` (les miniatures sont créées par `npm run dev` et `npm run build` ; après un ajout, relancer la commande ou `npm run thumbnails`)
 - Adresse, téléphone, email : `src/data/contact.js`
 - Titre et description d'une page dans Google : `metadata` dans son `page.jsx`, sous `src/app/`
 - Couleurs et mise en page : `src/style.css`

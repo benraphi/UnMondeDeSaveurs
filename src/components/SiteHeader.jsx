@@ -23,8 +23,7 @@ const entries = [
   },
   { label: 'Plats en livraison', to: '/servicetraiteur' },
   { label: 'Vente à emporter', to: '/venteaemporter' },
-  { label: 'Photos', to: '/photosvente' },
-  { label: 'Contact', to: '/contact' }
+  { label: 'Photos', to: '/photosvente' }
 ]
 
 export default function SiteHeader () {
@@ -56,11 +55,14 @@ export default function SiteHeader () {
       <button
         className="menu-toggle"
         type="button"
+        aria-label="Menu"
         aria-controls="site-nav"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        <span aria-hidden="true">{open ? '✕' : '☰'}</span> Menu
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d={open ? 'M5 5l14 14M19 5L5 19' : 'M3 7h18M3 12h18M3 17h18'} />
+        </svg>
       </button>
       <nav id="site-nav" className={open ? 'open' : ''} aria-label="Navigation principale">
         <ul className="nav-list">

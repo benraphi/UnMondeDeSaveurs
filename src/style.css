@@ -26,6 +26,8 @@ main { flex: 1; }
 
 /* Barre de navigation */
 .site-header {
+  --red: #f44336;
+  --red-dark: #d32f2f;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -67,7 +69,8 @@ main { flex: 1; }
   #site-nav { display: none; max-height: calc(100vh - var(--header)); overflow-y: auto; }
   #site-nav.open { display: block; }
   .site-header a, .site-header button { line-height: 48px; }
-  .site-header .menu-toggle { line-height: var(--header); }
+  .site-header .menu-toggle { width: auto; height: var(--header); }
+  .menu-toggle svg { display: block; }
   .submenu { display: none; background: var(--red-dark); }
   .submenu.open { display: block; }
   .submenu a { padding-left: 36px; }
@@ -108,12 +111,14 @@ main { flex: 1; }
 .dishes { list-style: none; margin: 0; padding: 0; }
 .dishes li {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
 }
-.dishes strong { flex: none; white-space: nowrap; color: var(--red); }
+.dishes li:has(> .price) { padding: 6px 0; border-bottom: 0.5px solid var(--line); }
+.price { flex: none; color: var(--muted); font-size: .88em; white-space: nowrap; }
+.price strong { color: var(--text); }
 
 /* Photos */
 .gallery {
@@ -129,15 +134,16 @@ main { flex: 1; }
 .gallery span { display: block; padding: 6px 0; }
 
 .viewer {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
   background: rgba(0, 0, 0, .9);
   color: #fff;
 }
+.viewer[open] { display: flex; align-items: center; justify-content: center; }
 .viewer figure { margin: 0; padding: 0 56px; text-align: center; }
 .viewer img { max-width: 100%; max-height: 82vh; }
 .viewer button {
@@ -160,6 +166,16 @@ main { flex: 1; }
 .site-footer p { margin: 0; }
 
 @media (max-width: 560px) {
+  body { font-size: 16px; }
   .banner { height: 34vh; }
+  .banner h1 { font-size: 32px; }
+  .content h1 { font-size: 28px; }
+  .content h2 { font-size: 22px; }
+  .content h2.group { font-size: 26px; }
+  .content h3 { font-size: 19px; }
+  .content h4 { font-size: 16px; }
+  .intro p:first-child { font-size: 19px; }
+  .intro-home { font-size: 17px; }
   .dishes li { flex-wrap: wrap; gap: 0 16px; }
+  .dishes .amount-only { flex-wrap: nowrap; }
 }

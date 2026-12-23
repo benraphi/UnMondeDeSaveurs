@@ -1,4 +1,3 @@
-// Photos de la page « Photos ». Les fichiers sont dans public/static/img/.
 export const photos = [
   { title: "Terrine, potjevleesh, ...", file: "images_vente/bocaux.jpeg" },
   { title: "Cassolette de Saint Jacques", file: "images_vente/cassolette de saint jacques.jpeg" },

@@ -1,17 +1,17 @@
 import PageBanner from './PageBanner.jsx'
 
-// "Coq au vin : 17€ par personne." -> { name: "Coq au vin", price: "17€ par personne" }
+// "Coq au vin : 17€ par personne." -> { name: "Coq au vin", amount: "17€", unit: " par personne" }
 function splitPrice (text) {
-  const match = text.match(/^(.*?)\s*:\s*(\d+(?:,\d+)?\s*€[^:]*?)\.?$/)
-  return match ? { name: match[1], price: match[2] } : { name: text }
+  const match = text.match(/^(.*?)\s*:\s*(\d+(?:,\d+)?\s*€)([^:]*?)\.?$/)
+  return match ? { name: match[1], amount: match[2], unit: match[3] } : { name: text }
 }
 
 function Dish ({ text }) {
-  const { name, price } = splitPrice(text)
+  const { name, amount, unit } = splitPrice(text)
   return (
-    <li>
+    <li className={amount && !unit ? 'amount-only' : undefined}>
       <span>{name}</span>
-      {price && <strong>{price}</strong>}
+      {amount && <span className="price"><strong>{amount}</strong>{unit}</span>}
     </li>
   )
 }
